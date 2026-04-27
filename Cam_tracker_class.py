@@ -4,7 +4,7 @@ import time
 import os
 
 class Cam_Tracker:
-    def __init__(self, vizOn = False, captureFrame = False, version = "alpha"):
+    def __init__(self, vizOn = False, captureFrame = False, version = "beta"):
         # ========================== Settings ========================
         CAM_IDS = [0, 2, 4] # Adjust as needed
         VID_PATH = ['output_cam0.avi','output_cam1.avi','output_cam2.avi',]
