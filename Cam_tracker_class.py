@@ -30,17 +30,27 @@ class Cam_Tracker:
             p_b0 = - np.array([147.21546  /1000, 9.82555 /1000, (-27.53051 - base_maker_z)/1000 ]) # use when calibrating base frame
         elif version.lower() == 'beta':
             # base height of marker
-            base_maker_z = 8    # marker height during calibration
+            base_maker_z = 10   # marker height during calibration
             ef_h = -4.5            # (end effector height) ditance from SBA tip to effector tip
 
-            R_b0 = np.array([[ 0.03844, -0.99149,  0.12435],
-                                [-0.65426, -0.11904, -0.74685],
-                                [ 0.7553,  -0.05265, -0.65327]]).T
+            ef_h = 0
+
+            R_b0 = np.array([[ 0.101, -0.993, -0.063],
+                            [-0.726, -0.03 , -0.687],
+                            [ 0.68 ,  0.115, -0.724]]).T
+            
+            # R_b0 = np.eye(3)
+
+
+            # p_b0 = -[x, y, z]
 
             # p_b0 = - np.array([227.16415,  -22.79323, (-193.31263 - 0) ])/1000 # use when calibrating base frame
-            p_b0 = - np.array([228.2768,   -25.55244, -202.96172 - base_maker_z])/1000 # use when calibrating base frame
+            # p_b0 = - np.array([228.2768,   -25.55244, -202.96172 - base_maker_z])/1000 # use when calibrating base frame
+            p_b0 = - np.array( [219.758,   68.266, -218.554- base_maker_z])/1000
+
             # p_b0 = - np.array([0/1000, 0/1000, 0/1000]) # use when calibrating base frame
         else:
+            ef_h = 0
             R_b0 = np.eye(3)
             p_b0 = - np.array([0/1000, 0/1000, 0/1000]) # use when calibrating base frame
 
@@ -68,7 +78,7 @@ class Cam_Tracker:
         # self.marker_pov_ref_b = (self.marker_pov_ref_b + np.array([0,0,-11])/1000 )
 
         # black rubber static plane
-        self.marker_pov_ref_b = (self.marker_pov_ref_b + np.array([10,5,20])/1000 )@ R_wb
+        # self.marker_pov_ref_b = (self.marker_pov_ref_b + np.array([10,5,20])/1000 )@ R_wb
         # black rubber, translating plane
         # self.marker_pov_ref_b = (self.marker_pov_ref_b + np.array([9,5.5,12])/1000 )@ R_wb
 
