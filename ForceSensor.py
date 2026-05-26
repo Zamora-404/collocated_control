@@ -1,8 +1,11 @@
+import os
 import numpy as np
 import torch
 import serial
 import time
 from collections import deque
+
+_PKG_DIR = os.path.dirname(os.path.abspath(__file__))
 
 class SensorConnect(serial.Serial):
     def __init__(self, port, baud):
@@ -13,7 +16,7 @@ class SensorComm:
         self.comm = chain
         
         # Load normalization parameters
-        norm_params = np.load('normalization_params.npy', allow_pickle=True).item()
+        norm_params = np.load(os.path.join(_PKG_DIR, 'normalization_params.npy'), allow_pickle=True).item()
         self.X_median = norm_params['X_median'].astype(np.float32)  # Shape: (num_features*(n_lags+1),)
         self.X_iqr = norm_params['X_iqr'].astype(np.float32)        # Same shape as X_median
         self.Y_median = norm_params['Y_median'].astype(np.float32)  # Shape: (3,)
@@ -33,7 +36,7 @@ class SensorComm:
         self.bz2_buffer = deque(maxlen=self.SMOOTHING_WINDOW)
 
         # Load model
-        self.model = torch.jit.load('force_calibration_model_optimized.pt')
+        self.model = torch.jit.load(os.path.join(_PKG_DIR, 'force_calibration_model_optimized.pt'))
         self.model.eval()
         
         self.baseForce = np.zeros(3)
