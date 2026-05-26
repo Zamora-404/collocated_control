@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collocated-control"
+version = "0.1.0"
+description = "Collocated robot control with camera tracking and force sensing for the SBA project"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "pyserial",
+    "opencv-python",
+    "scipy",
+    "torch",
+]
+
+[tool.setuptools]
+packages = ["collocated_control"]
+
+[tool.setuptools.package-dir]
+collocated_control = "."
+
+[tool.setuptools.package-data]
+collocated_control = [
+    "normalization_params.npy",
+    "force_calibration_model_optimized.pt",
+    "stage_alpha/*.npz",
+    "stage_beta/*.npz",
+]

@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 import time
 from scipy.integrate import solve_ivp
-from q_optimization import Q_Optimize
+from .q_optimization import Q_Optimize
 
 ''' Notes on units used:
     mass:       kg
